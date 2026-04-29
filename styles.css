@@ -56,11 +56,34 @@ h1, h2, h3, h4, h5, h6 {
 
 :root{
     --logo-font:  8rem dungeon, Georgia, Times, Serif;
-    --logo-color: rgb(121, 70, 140);
+    --logo-bg-color: rgb(121, 70, 140);
     --default-border-radius: 32px;
+    --default-border-radius-sm: 7px;
+    --default-main-bg-color: rgb(235, 235, 235);
+    --default-form-bg-color: rgb(255, 255, 255);
+    --default-box-shadow: 0 3px 5px 0px rgba(0, 0, 0, 0.3);
+
+
+    --default-paragraph-width: min(100%, 66ch);
+
+    --default-input-width: 15rem;
+    --default-input-padding: 0.5rem 1rem;
+    --default-input-border: 1px solid rgb(209, 209, 209);
+    --default-input-bg-color: rgb(243, 243, 243);
+
+    --default-font: 1rem Arial, sans-serif;
+    --default-font-l: 1.5rem Arial, sans-serif;
+    --default-padding: 2rem;
+
+    --default-separation-sm: 0.5rem;
+    --default-separation: 2rem;
+    --default-separation-xl: 5rem;
+
+    
 }
 
 body {
+    font: var(--default-font);
     display: flex;
     height: 100vh;
 }
@@ -69,6 +92,7 @@ body {
     background-image: url("./img/cover.png");
     background-size: cover;
     background-position: center;
+    
 
     flex: 1 1 auto;
     display: flex;
@@ -79,26 +103,89 @@ body {
     width: 100%;
     padding: 2rem;
     background-color: rgba(0, 0, 0, 0.33);
-    
+
     display: flex;
-    gap: 1rem;
+    gap: var(--default-separation);
     flex-wrap: wrap;
     align-content: center;
     justify-content: center;
     align-items: center;
 }
-.main-content{
-    flex: 1 0 auto;
-    min-width: 50vw;
-}
-
-.logo-banner > h2{
+.logo-banner>h2 {
     color: white;
     font: var(--logo-font);
 }
 
-.logo-banner > img{
-    background-color: var(--logo-color);
-    padding: 20px;
+.logo-banner>img {
+    background-color: var(--logo-bg-color);
+    padding: var(--default-padding);
     border-radius: var(--default-border-radius);
+}
+
+
+.main-content{
+    background-color: var(--default-main-bg-color);
+
+    flex: 1 0 auto;
+    width: min(50vw, 500px);
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main-content > p {
+    font: var(--default-font-l);
+    font-weight: bold;
+    padding: 0 var(--default-padding);
+    width: var(--default-paragraph-width);
+}
+.main-content > p > span{
+    line-height: var(--default-separation-xl);
+}
+
+
+form > .input-field-container{
+    background-color: var(--default-form-bg-color);
+    box-shadow: var(--default-box-shadow);
+    padding: 1rem var(--default-padding) var(--default-padding) var(--default-padding);
+    width: 100%;
+    
+}
+.input-fields{
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 600px;
+    gap: 0 var(--default-separation);
+    justify-content: center;
+}
+.input-fields > div{
+    margin: var(--default-separation-sm) 0;
+}
+.input-fields label {
+    display: block;
+}
+
+.input-fields input{
+    border-radius: var(--default-border-radius-sm);
+    width: var(--default-input-width);
+    padding: var(--default-input-padding);
+    border: var(--default-input-border);
+    background-color: var(--default-input-bg-color);
+}
+
+.buttons{
+    padding: var(--default-padding);
+}
+
+.buttons > button {
+    background-color: var(--logo-bg-color);
+    border-radius: var(--default-border-radius-sm);
+    padding: var(--default-input-padding);
+    border: var(--default-input-border);
+    box-shadow: var(--default-box-shadow);
+    margin-bottom: var(--default-separation);
+    color: white;
+    font-weight: bold;
 }
