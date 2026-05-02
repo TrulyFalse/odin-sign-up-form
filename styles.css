@@ -62,15 +62,16 @@ h1, h2, h3, h4, h5, h6 {
     --default-main-bg-color: rgb(235, 235, 235);
     --default-form-bg-color: rgb(255, 255, 255);
     --default-box-shadow: 0 3px 5px 0px rgba(0, 0, 0, 0.3);
+    --default-box-shadow-inset: inset 0 3px 5px 0px rgba(0, 0, 0, 0.1);
 
 
     --default-paragraph-width: min(100%, 66ch);
 
     --default-input-width: 15rem;
     --default-input-padding: 0.5rem 2.5rem 0.5rem 1rem;
-    --default-input-border: 1px solid rgb(0, 0, 0);
+    --default-input-border: 1px solid rgb(135, 135, 135);
     /* --default-input-bg-color: rgb(243, 243, 243); */
-    --default-input-bg: linear-gradient(to top, rgb(255, 231, 190) 33.33%, rgb(243, 243, 243) 33.33% 66.66%, rgb(179, 193, 255) 66.66%) center / 100% 300%;
+    --default-input-bg: linear-gradient(to top, rgb(255, 231, 190) 33.33%, rgb(243, 243, 243) 33.33% 66.66%, rgb(196, 206, 250) 66.66%) center / 100% 300%;
 
     --default-font: 1rem Arial, sans-serif;
     --default-font-l: 1.5rem Arial, sans-serif;
@@ -176,12 +177,16 @@ form > .input-field-container{
     
     /* background-color: var(--default-input-bg-color); */
     background: var(--default-input-bg);
+    box-shadow: var(--default-box-shadow-inset);
     
     position: relative;
     z-index: 1;
     outline: none;
 
     transition: background-position var(--default-transition-quick);
+}
+.input-fields input:focus{
+  box-shadow: var(--default-box-shadow);
 }
 .input-fields input:user-invalid{
   background-position: bottom;
@@ -215,10 +220,12 @@ form > .input-field-container{
 .input-wrapper:has(input:user-valid)::before {
   transform: scale(1);
   content: "✔";
+  color: rgb(48, 140, 205);
 }
 .input-wrapper:has(input:user-invalid)::before {
   transform: scale(1);
   content: "✖";
+  color: rgb(218, 166, 69);
 }
 
 .input-wrapper::after{
@@ -230,7 +237,7 @@ form > .input-field-container{
   height: 100%;
   z-index: 0;
 
-  border-image-source: url('./img/border2.png');
+  border-image-source: url('./img/border3.png');
   border-image-slice: 0 0;
   border-image-outset: 0 40px;
   border-image-width: 0 8px;
@@ -240,7 +247,7 @@ form > .input-field-container{
 
 .input-wrapper:has(input:focus)::after{
   border-image-slice: 0 75;
-  border-image-outset: 0 15px;
+  border-image-outset: 0 12px;
 }
 
 .buttons{
