@@ -67,9 +67,10 @@ h1, h2, h3, h4, h5, h6 {
     --default-paragraph-width: min(100%, 66ch);
 
     --default-input-width: 15rem;
-    --default-input-padding: 0.5rem 1rem;
+    --default-input-padding: 0.5rem 2.5rem 0.5rem 1rem;
     --default-input-border: 1px solid rgb(0, 0, 0);
-    --default-input-bg-color: rgb(243, 243, 243);
+    /* --default-input-bg-color: rgb(243, 243, 243); */
+    --default-input-bg: linear-gradient(to top, rgb(255, 231, 190) 33.33%, rgb(243, 243, 243) 33.33% 66.66%, rgb(179, 193, 255) 66.66%) center / 100% 300%;
 
     --default-font: 1rem Arial, sans-serif;
     --default-font-l: 1.5rem Arial, sans-serif;
@@ -79,7 +80,8 @@ h1, h2, h3, h4, h5, h6 {
     --default-separation: 2rem;
     --default-separation-xl: 5rem;
 
-    
+    --default-transition-quick: 0.5s;
+    --default-transition: 1s;
 }
 
 body {
@@ -171,16 +173,52 @@ form > .input-field-container{
     width: var(--default-input-width);
     padding: var(--default-input-padding);
     border: var(--default-input-border);
-    background-color: var(--default-input-bg-color);
+    
+    /* background-color: var(--default-input-bg-color); */
+    background: var(--default-input-bg);
     
     position: relative;
     z-index: 1;
-    
     outline: none;
+
+    transition: background-position var(--default-transition-quick);
+}
+.input-fields input:user-invalid{
+  background-position: bottom;
+}
+.input-fields input:user-valid {
+  background-position: top;
 }
 
 .input-wrapper {
   position: relative;
+}
+
+.input-wrapper::before {
+  content: "";
+
+  /* make inner content's centering simpler with flexbox*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: absolute;
+  top: calc(50% - 1.5rem / 2); /*should be subtracted by half of height to center the element vertically*/
+  right: var(--default-separation-sm);
+  width: 1.5rem;
+  height: 1.5rem;
+
+  z-index: 2;
+  transform: scale(0);
+  transition: transform var(--default-transition-quick);
+}
+.input-wrapper:has(input:user-valid)::before {
+  transform: scale(1);
+  content: "✔";
+}
+.input-wrapper:has(input:user-invalid)::before {
+  transform: scale(1);
+  content: "✖";
 }
 
 .input-wrapper::after{
@@ -191,14 +229,13 @@ form > .input-field-container{
   width: 100%;
   height: 100%;
   z-index: 0;
-  
 
   border-image-source: url('./img/border2.png');
   border-image-slice: 0 0;
   border-image-outset: 0 40px;
   border-image-width: 0 8px;
 
-  transition: border-image-outset 1s, border-image-slice 1s;
+  transition: border-image-outset var(--default-transition), border-image-slice var(--default-transition);
 }
 
 .input-wrapper:has(input:focus)::after{
@@ -225,7 +262,7 @@ form > .input-field-container{
   display: flex;
 }
 
-label:has(+ .input-wrapper > input[required])::after {
+label:has(+ .input-wrapper > input:required)::after {
   content: '*';
   padding-right: 0.5rem;
   margin: 0 0.5rem;
@@ -234,7 +271,7 @@ label:has(+ .input-wrapper > input[required])::after {
   border-radius: var(--default-border-radius-sm) var(--default-border-radius-sm) 0 0;
 
   flex-grow: none;
-  transition: 1s;
+  transition: var(--default-transition-quick);
 }
 
 label:has(+ .input-wrapper > input[required]:focus)::after {
