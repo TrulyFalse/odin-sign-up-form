@@ -68,7 +68,7 @@ h1, h2, h3, h4, h5, h6 {
 
     --default-input-width: 15rem;
     --default-input-padding: 0.5rem 1rem;
-    --default-input-border: 1px solid rgb(209, 209, 209);
+    --default-input-border: 1px solid rgb(0, 0, 0);
     --default-input-bg-color: rgb(243, 243, 243);
 
     --default-font: 1rem Arial, sans-serif;
@@ -219,4 +219,27 @@ form > .input-field-container{
     margin-bottom: var(--default-separation);
     color: white;
     font-weight: bold;
+}
+
+.input-field-container label{
+  display: flex;
+}
+
+label:has(+ .input-wrapper > input[required])::after {
+  content: '*';
+  padding-right: 0.5rem;
+  margin: 0 0.5rem;
+  color: grey;
+  text-align: right;
+  border-radius: var(--default-border-radius-sm) var(--default-border-radius-sm) 0 0;
+
+  flex-grow: none;
+  transition: 1s;
+}
+
+label:has(+ .input-wrapper > input[required]:focus)::after {
+  content: 'required';
+  color: white;
+  background-color: black;
+  flex-grow: 1;
 }
