@@ -100,7 +100,7 @@ body {
     This point has the person we want zoomed into and out of. */
     background-position: 40% 80%;
 
-    flex: 1 1 auto;
+    flex: 1 1 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -132,9 +132,7 @@ body {
 .main-content{
     background-color: var(--default-main-bg-color);
 
-    flex: 1 0 auto;
-    width: max(50vw, 400px);
-    
+    flex: 1 1 0;
 
     display: flex;
     flex-direction: column;
