@@ -69,7 +69,7 @@ h1, h2, h3, h4, h5, h6 {
 
     --default-input-width: 15rem;
     --default-input-padding: 0.5rem 2.5rem 0.5rem 1rem;
-    --default-input-border: 1px solid rgb(135, 135, 135);
+    --default-input-border: 1px solid rgb(0, 0, 0);
     /* --default-input-bg-color: rgb(243, 243, 243); */
     --default-input-bg: linear-gradient(to top, rgb(255, 231, 190) 33.33%, rgb(243, 243, 243) 33.33% 66.66%, rgb(196, 206, 250) 66.66%) center / 100% 300%;
 
@@ -88,14 +88,17 @@ h1, h2, h3, h4, h5, h6 {
 body {
     font: var(--default-font);
     display: flex;
-    height: 100vh;
+    align-items: stretch;
+    min-height: 100vh;
 }
 
 .img-pane{
     background-image: url("./img/cover.png");
     background-size: cover;
-    background-position: center;
-    
+
+    /* Bg origin point set 40% along width from left and 80% along height from top of the background-origin box (set to 'padding-box' by default). 
+    This point has the person we want zoomed into and out of. */
+    background-position: 40% 80%;
 
     flex: 1 1 auto;
     display: flex;
@@ -130,8 +133,8 @@ body {
     background-color: var(--default-main-bg-color);
 
     flex: 1 0 auto;
-    width: min(50vw, 500px);
-    height: 100%;
+    width: max(50vw, 400px);
+    
 
     display: flex;
     flex-direction: column;
@@ -141,7 +144,7 @@ body {
 .main-content > p {
     font: var(--default-font-l);
     font-weight: bold;
-    padding: 0 var(--default-padding);
+    padding: var(--default-padding) var(--default-padding) 0 var(--default-padding);
     width: var(--default-paragraph-width);
 }
 .main-content > p > span{
@@ -188,10 +191,10 @@ form > .input-field-container{
 .input-fields input:focus{
   box-shadow: var(--default-box-shadow);
 }
-.input-fields input:user-invalid{
+.input-fields input:user-invalid, .input-fields input:autofill:invalid, .input-fields input:-webkit-autofill:invalid{
   background-position: bottom;
 }
-.input-fields input:user-valid {
+.input-fields input:user-valid, .input-fields input:autofill:valid, .input-fields input:-webkit-autofill:invalid {
   background-position: top;
 }
 
