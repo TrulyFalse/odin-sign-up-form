@@ -55,8 +55,10 @@ h1, h2, h3, h4, h5, h6 {
 
 
 :root{
-    --logo-font:  8rem dungeon, Georgia, Times, Serif;
+    --fancy-font: dungeon, Georgia, Times, Serif;
+    --logo-font-size: 8rem;
     --logo-bg-color: rgb(121, 70, 140);
+
     --default-border-radius: 32px;
     --default-border-radius-sm: 7px;
     --default-main-bg-color: rgb(235, 235, 235);
@@ -64,14 +66,18 @@ h1, h2, h3, h4, h5, h6 {
     --default-box-shadow: 0 3px 5px 0px rgba(0, 0, 0, 0.3);
     --default-box-shadow-inset: inset 0 3px 5px 0px rgba(0, 0, 0, 0.1);
 
-
     --default-paragraph-width: min(100%, 66ch);
 
     --default-input-width: 15rem;
     --default-input-padding: 0.5rem 2.5rem 0.5rem 1rem;
     --default-input-border: 1px solid rgb(0, 0, 0);
-    /* --default-input-bg-color: rgb(243, 243, 243); */
     --default-input-bg: linear-gradient(to top, rgb(255, 231, 190) 33.33%, rgb(243, 243, 243) 33.33% 66.66%, rgb(196, 206, 250) 66.66%) center / 100% 300%;
+    --default-label-font: bold 0.7rem Arial, sans-serif;
+    --default-label-color: rgb(37, 37, 37);
+
+    --default-btn-padding: 0.5rem 1rem;
+    --default-btn-color: rgb(121, 70, 140);
+    --default-btn-color-pressed: rgb(82, 47, 94);
 
     --default-font: 1rem Arial, sans-serif;
     --default-font-l: 1.5rem Arial, sans-serif;
@@ -80,6 +86,8 @@ h1, h2, h3, h4, h5, h6 {
     --default-separation-sm: 0.5rem;
     --default-separation: 2rem;
     --default-separation-xl: 5rem;
+
+    --default-a-color: rgb(64, 101, 146);
 
     --default-transition-quick: 0.5s;
     --default-transition: 1s;
@@ -90,6 +98,22 @@ body {
     display: flex;
     align-items: stretch;
     min-height: 100vh;
+}
+
+a:link {
+  color: var(--default-a-color);
+  font-weight: bold;
+  text-decoration: none;
+}
+a:visited {
+  color: var(--logo-bg-color);
+}
+
+label{
+  text-transform: uppercase;
+  font: var(--default-label-font);
+  color: var(--default-label-color);
+  padding-bottom: calc(var(--default-separation-sm) / 2);
 }
 
 .img-pane{
@@ -119,7 +143,7 @@ body {
 }
 .logo-banner>h2 {
     color: white;
-    font: var(--logo-font);
+    font: var(--logo-font-size) var(--fancy-font);
 }
 
 .logo-banner>img {
@@ -156,6 +180,9 @@ form > .input-field-container{
     box-shadow: var(--default-box-shadow);
     padding: 1rem var(--default-padding) var(--default-padding) var(--default-padding);
     width: 100%;
+}
+.input-field-container > h2 {
+  font: 2.5rem var(--fancy-font);
 }
 .input-fields{
     display: flex;
@@ -259,14 +286,17 @@ form > .input-field-container{
 }
 
 .buttons > button {
-    background-color: var(--logo-bg-color);
+    background-color: var(--default-btn-color);
     border-radius: var(--default-border-radius-sm);
-    padding: var(--default-input-padding);
-    /* border: var(--default-input-border); */
+    padding: var(--default-btn-padding);
+    border: var(--default-input-border);
     box-shadow: var(--default-box-shadow);
     margin-bottom: var(--default-separation);
     color: white;
     font-weight: bold;
+}
+.buttons > button:active {
+  background-color: var(--default-btn-color-pressed);
 }
 
 .input-field-container label{
