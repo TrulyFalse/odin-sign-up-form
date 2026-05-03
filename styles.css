@@ -106,7 +106,7 @@ body {
     align-items: center;
 }
 .logo-banner {
-    width: 100%;
+    flex: auto;
     padding: 2rem;
     background-color: rgba(0, 0, 0, 0.33);
 
@@ -137,13 +137,14 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: stretch;
 }
 
 .main-content > p {
     font: var(--default-font-l);
     font-weight: bold;
     padding: var(--default-padding) var(--default-padding) 0 var(--default-padding);
-    width: var(--default-paragraph-width);
+    max-width: var(--default-paragraph-width);
 }
 .main-content > p > span{
     line-height: var(--default-separation-xl);
@@ -159,9 +160,11 @@ form > .input-field-container{
 .input-fields{
     display: flex;
     flex-wrap: wrap;
-    max-width: 600px;
+    max-width: 600px; /* don't want more than 2 input field columns (we don't want fields to flex-unwrap fully as longer rows of 3 or 6 columns look ugly */
     gap: 0 var(--default-separation);
     justify-content: center;
+    align-items: center;
+    align-content: center;
 }
 .input-fields > div{
     margin: var(--default-separation-sm) 0;
